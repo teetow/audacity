@@ -118,6 +118,8 @@ BuiltinEffectBase {
                             spacing: prv.spaceM
 
                             StyledDropdown {
+                                navigation.accessible.name: changePitch.fromPitchLabel() + ": " + displayText
+
                                 id: fromPitchDropdown
 
                                 width: prv.pitchDropdownFieldWidth
@@ -134,6 +136,8 @@ BuiltinEffectBase {
                             }
 
                             IncrementalPropertyControl {
+                                navigation.accessible.name: changePitch.fromPitchLabel() + ", " + qsTrc("effects/changepitch", "octave")
+
                                 id: fromOctaveControl
 
                                 width: parent.width - fromPitchDropdown.width - parent.spacing
@@ -169,6 +173,8 @@ BuiltinEffectBase {
                             spacing: prv.spaceM
 
                             StyledDropdown {
+                                navigation.accessible.name: changePitch.toPitchLabel() + ": " + displayText
+
                                 id: toPitchDropdown
 
                                 width: prv.pitchDropdownFieldWidth
@@ -185,6 +191,8 @@ BuiltinEffectBase {
                             }
 
                             IncrementalPropertyControl {
+                                navigation.accessible.name: changePitch.toPitchLabel() + ", " + qsTrc("effects/changepitch", "octave")
+
                                 id: toOctaveControl
 
                                 width: parent.width - fromPitchDropdown.width - parent.spacing
@@ -241,6 +249,8 @@ BuiltinEffectBase {
                         }
 
                         IncrementalPropertyControl {
+                            navigation.accessible.name: changePitch.semitonesLabel()
+
                             id: semitonesControl
 
                             width: parent.width
@@ -271,6 +281,8 @@ BuiltinEffectBase {
                         }
 
                         IncrementalPropertyControl {
+                            navigation.accessible.name: changePitch.centsLabel()
+
                             id: centsControl
 
                             width: parent.width
@@ -331,6 +343,8 @@ BuiltinEffectBase {
                             }
 
                             IncrementalPropertyControl {
+                                navigation.accessible.name: changePitch.fromFrequencyLabel()
+
                                 id: fromFrequencyControl
 
                                 width: parent.width
@@ -361,6 +375,8 @@ BuiltinEffectBase {
                             }
 
                             IncrementalPropertyControl {
+                                navigation.accessible.name: changePitch.toFrequencyLabel()
+
                                 id: toFrequencyControl
 
                                 width: parent.width
@@ -396,6 +412,8 @@ BuiltinEffectBase {
                             spacing: prv.spaceXL
 
                             StyledSlider {
+                                navigation.accessible.name: changePitch.percentChangeLabel()
+
                                 id: percentSlider
 
                                 width: parent.width - percentField.width - parent.spacing
@@ -415,6 +433,8 @@ BuiltinEffectBase {
                             }
 
                             IncrementalPropertyControl {
+                                navigation.accessible.name: changePitch.percentChangeLabel()
+
                                 id: percentField
 
                                 width: prv.fieldWidth

@@ -38,6 +38,8 @@ BuiltinEffectBase {
             }
 
             StyledDropdown {
+                navigation.accessible.name: normalizeLoudness.normalizeLabel + ": " + displayText
+
                 id: algorithmDropdown
 
                 width: 194
@@ -59,6 +61,8 @@ BuiltinEffectBase {
             }
 
             IncrementalPropertyControl {
+                navigation.accessible.name: normalizeLoudness.toLabel
+
                 id: targetControl
 
                 width: 125
@@ -87,6 +91,8 @@ BuiltinEffectBase {
             spacing: 8
 
             CheckBox {
+                navigation.accessible.name: normalizeLoudness.independentStereoLabel
+
                 id: independentStereoCheckbox
 
                 navigation.panel: root.normalizeLoudnessNavigationPanel
@@ -108,6 +114,8 @@ BuiltinEffectBase {
             spacing: 8
 
             CheckBox {
+                navigation.accessible.name: normalizeLoudness.useDualMonoLabel
+
                 id: dualMonoCheckbox
 
                 navigation.panel: root.normalizeLoudnessNavigationPanel

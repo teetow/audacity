@@ -8,6 +8,8 @@ Row {
     required property string navigationPrefix
     required property var tempo
     property int valueFieldWidth: 64
+    //! The card title, e.g. "Initial tempo change": names both controls.
+    property string accessibleTitle: ""
 
     spacing: 16
 
@@ -22,6 +24,7 @@ Row {
         navigation.panel: root.navPanel
         navigation.order: 0
         navigation.name: root.navigationPrefix + "ChangeSlider"
+        navigation.accessible.name: root.accessibleTitle
 
         from: tempo.min
         to: tempo.max
@@ -38,6 +41,7 @@ Row {
         navigation.panel: root.navPanel
         navigation.order: 1
         navigation.name: root.navigationPrefix + "ChangeValue"
+        navigation.accessible.name: root.accessibleTitle
 
         minValue: tempo.min
         maxValue: tempo.max

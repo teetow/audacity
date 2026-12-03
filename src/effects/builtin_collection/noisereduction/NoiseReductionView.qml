@@ -244,6 +244,8 @@ BuiltinEffectBase {
                     }
 
                     RadioButtonGroup {
+                        accessible.name: qsTrc("effects/noisereduction", "Output")
+
                         Layout.fillWidth: true
                         Layout.preferredHeight: radioButtonColumn.height
                         Layout.leftMargin: 16
