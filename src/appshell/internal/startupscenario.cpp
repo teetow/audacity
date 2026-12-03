@@ -24,6 +24,7 @@
 
 #include <QDate>
 
+#include "framework/global/async/unblock.h"
 #include "framework/global/log.h"
 #include "framework/global/settings.h"
 #include "framework/global/types/uri.h"
@@ -159,9 +160,15 @@ void StartupScenario::runAfterSplashScreen()
 
     auto promise = interactive()->open(startupUri);
     promise.onResolve(this, [this, modeType](const muse::Val&) {
-        effectsProviderInitializer()->callAfterSplashScreen();
+        // Leave the async callback before continuing: plugin validation (and a project
+        // opened at startup) can open blocking *Sync dialogs. Run from inside this
+        // callback, they hold the main-thread async queue for as long as they are open,
+        // and commands, keyboard navigation included, run from that queue.
+        muse::async::Unblock::call(this, [this, modeType]() {
+            effectsProviderInitializer()->callAfterSplashScreen();
 
-        onStartupPageOpened(modeType);
+            onStartupPageOpened(modeType);
+        });
     });
 }
 
