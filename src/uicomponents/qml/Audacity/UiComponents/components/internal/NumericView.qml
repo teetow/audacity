@@ -29,7 +29,13 @@ RowLayout {
         enabled: root.enabled && root.visible
 
         accessible.role: MUAccessible.Information
-        accessible.name: accessibleName + (model ? model.valueString : "")
+        // "Selection start, 00 h 00 m 00.00 s", not "Selection start00 h…": label and value
+        // need a pause between them (some labels end in ":", some don't).
+        accessible.name: {
+            var label = root.accessibleName.replace(/[:\s]+$/, "")
+            var value = root.model ? root.model.valueString : ""
+            return label !== "" && value !== "" ? label + ", " + value : label + value
+        }
 
         onTriggered: {
             if (triggerLocked) {
