@@ -517,7 +517,8 @@ MenuItemList AppMenuModel::makeRecentProjectsItems()
         item->setId(makeId(PROJECT_OPEN_COMMAND, index++));
         item->setTitle(TranslatableString::untranslatable(file.displayName(/*includingExtension*/ true)));
         item->setEnabled(true);
-        item->setSelectable(true);
+        // Not selectable: nothing ever marks a recent file as selected, so every entry
+        // was announced as "not selected".
 
         items << item;
     }
