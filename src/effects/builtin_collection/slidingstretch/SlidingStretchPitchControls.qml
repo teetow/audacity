@@ -11,6 +11,8 @@ Column {
     required property var pitchSemitones
     required property var pitchPct
     property int valueFieldWidth: 64
+    //! The card title, e.g. "Initial pitch shift": prefixes the control names.
+    property string accessibleTitle: ""
 
     spacing: 16
 
@@ -40,6 +42,7 @@ Column {
             navigation.panel: root.navPanel
             navigation.order: 0
             navigation.name: root.navigationPrefix + "SemitoneChangeValue"
+            navigation.accessible.name: root.accessibleTitle + ", " + qsTrc("effects/slidingstretch", "Semitones")
 
             minValue: pitchSemitones.min
             maxValue: pitchSemitones.max
@@ -85,6 +88,7 @@ Column {
                 navigation.panel: root.navPanel
                 navigation.order: 1
                 navigation.name: root.navigationPrefix + "PercentageChangeSlider"
+                navigation.accessible.name: root.accessibleTitle + ", " + qsTrc("effects/slidingstretch", "Percentage change")
             }
 
             IncrementalPropertyControl {
@@ -94,6 +98,7 @@ Column {
                 navigation.panel: root.navPanel
                 navigation.order: 2
                 navigation.name: root.navigationPrefix + "PercentageChangeValue"
+                navigation.accessible.name: root.accessibleTitle + ", " + qsTrc("effects/slidingstretch", "Percentage change")
 
                 minValue: pitchPct.min
                 maxValue: pitchPct.max
