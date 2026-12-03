@@ -115,6 +115,19 @@ Dial {
             case NavigationEvent.Down:
                 handle(-root.stepSize)
                 break
+            // Standard slider keys: big steps and the ends of the range.
+            case NavigationEvent.PageUp:
+                handle(root.stepSize * 10)
+                break
+            case NavigationEvent.PageDown:
+                handle(-root.stepSize * 10)
+                break
+            case NavigationEvent.Home:
+                handle(root.from - root.value)
+                break
+            case NavigationEvent.End:
+                handle(root.to - root.value)
+                break
             }
         }
     }

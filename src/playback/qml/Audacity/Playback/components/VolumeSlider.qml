@@ -104,6 +104,22 @@ Slider {
                 root.increaseRequested()
                 event.accepted = true
                 break
+            case NavigationEvent.PageUp:
+                root.volumeLevelMoved(Math.min(root.to, root.volumeLevel + 10 * root.stepSize))
+                event.accepted = true
+                break
+            case NavigationEvent.PageDown:
+                root.volumeLevelMoved(Math.max(root.from, root.volumeLevel - 10 * root.stepSize))
+                event.accepted = true
+                break
+            case NavigationEvent.Home:
+                root.volumeLevelMoved(root.from)
+                event.accepted = true
+                break
+            case NavigationEvent.End:
+                root.volumeLevelMoved(root.to)
+                event.accepted = true
+                break
             }
         }
     }

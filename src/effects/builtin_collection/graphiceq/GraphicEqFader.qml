@@ -69,6 +69,22 @@ Item {
                 root.requestNewValue(Math.max(root.min, root.value - root.stepSize))
                 event.accepted = true
                 break
+            case NavigationEvent.PageUp:
+                root.requestNewValue(Math.min(root.max, root.value + 10 * root.stepSize))
+                event.accepted = true
+                break
+            case NavigationEvent.PageDown:
+                root.requestNewValue(Math.max(root.min, root.value - 10 * root.stepSize))
+                event.accepted = true
+                break
+            case NavigationEvent.Home:
+                root.requestNewValue(root.min)
+                event.accepted = true
+                break
+            case NavigationEvent.End:
+                root.requestNewValue(root.max)
+                event.accepted = true
+                break
             }
         }
     }
