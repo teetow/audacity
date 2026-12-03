@@ -169,8 +169,18 @@ Item {
 
         property string menuId: ""
 
+        hasSiblingMenus: true
+
         onHandleMenuItem: function (itemId) {
             Qt.callLater(appMenuModel.handleMenuItem, itemId)
+        }
+
+        onOpenPrevMenu: {
+            appMenuModel.openPrevMenu(menuLoader.menuId)
+        }
+
+        onOpenNextMenu: {
+            appMenuModel.openNextMenu(menuLoader.menuId)
         }
 
         onOpened: {

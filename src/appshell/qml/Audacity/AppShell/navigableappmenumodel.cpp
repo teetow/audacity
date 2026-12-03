@@ -120,6 +120,24 @@ void NavigableAppMenuModel::openMenu(const QString& menuId, bool byHover)
     emit openMenuRequested(menuId, byHover);
 }
 
+//! Left and Right in an open menu move to the neighbouring menu, as in any menu bar.
+//! StyledMenu asks for it (openPrevMenu/openNextMenu) when the menu bar opts in with
+//! hasSiblingMenus. A menu opened with the mouse has no highlighted menu-bar entry
+//! yet, so the open menu is where the step starts.
+void NavigableAppMenuModel::openPrevMenu(const QString& fromMenuId)
+{
+    setHighlightedMenuId(fromMenuId);
+    navigate(Qt::Key_Left);
+    activateHighlightedMenu();
+}
+
+void NavigableAppMenuModel::openNextMenu(const QString& fromMenuId)
+{
+    setHighlightedMenuId(fromMenuId);
+    navigate(Qt::Key_Right);
+    activateHighlightedMenu();
+}
+
 bool NavigableAppMenuModel::isNavigationStarted() const
 {
     return !m_highlightedMenuId.isEmpty();
