@@ -26,8 +26,11 @@ FocusScope {
         name: root.objectName !== "" ? root.objectName : "EditableLabel"
         enabled: root.enabled && root.visible && !loader.isEditState
 
-        accessible.role: MUAccessible.EditableText
+        //! Not editable until Enter: typing here runs shortcuts. Presented as what it is, a
+        //! button that starts renaming; the text field that replaces it is the edit.
+        accessible.role: MUAccessible.Button
         accessible.name: qsTrc("projectscene", "Track name: %1").arg(root.text)
+        accessible.description: qsTrc("projectscene", "Press Enter to rename")
         accessible.visualItem: root
 
         onTriggered: {
@@ -90,6 +93,7 @@ FocusScope {
 
             navigation.panel: navCtrl.panel
             navigation.order: navCtrl.order
+            navigation.accessible.name: qsTrc("projectscene", "Track name")
             navigation.enabled: !navCtrl.enabled
             navigation.onActiveChanged: {
                 if (!navigation.active && loader.isEditState) {
