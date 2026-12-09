@@ -100,6 +100,9 @@ bool FieldsInteractionController::eventFilter(QObject* watched, QEvent* event)
         } else if (key == Qt::Key_Left || key == Qt::Key_Right) {
             moveCurrentEditedField(key);
             return true;
+        } else if (key == Qt::Key_Home || key == Qt::Key_End) {
+            moveCurrentEditedFieldToEnd(key == Qt::Key_End);
+            return true;
         } else if (key == Qt::Key_Up || key == Qt::Key_Down) {
             adjustCurrentEditedField(key);
             return true;
@@ -135,6 +138,8 @@ bool FieldsInteractionController::needOverrideShortcut(QEvent* event) const
         Qt::Key_Right,
         Qt::Key_Up,
         Qt::Key_Down,
+        Qt::Key_Home,
+        Qt::Key_End,
 
         Qt::Key_Escape,
         Qt::Key_Enter,
@@ -180,6 +185,19 @@ void FieldsInteractionController::moveCurrentEditedField(int moveKey)
     }
 
     setCurrentEditedFieldIndex(newIndex);
+}
+
+void FieldsInteractionController::moveCurrentEditedFieldToEnd(bool last)
+{
+    // Home/End: the first/last digit, as in a text field.
+    const int count = rowCount();
+    for (int i = 0; i < count; ++i) {
+        const int index = last ? count - 1 - i : i;
+        if (isFieldEditable(m_valueString[index])) {
+            setCurrentEditedFieldIndex(index);
+            return;
+        }
+    }
 }
 
 void FieldsInteractionController::applyCurrentEditedField(int numberKey)
