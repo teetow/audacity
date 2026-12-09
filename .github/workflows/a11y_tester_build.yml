@@ -1,0 +1,96 @@
+# Accessibility test builds, for the a11y-kitchen-sink branch only.
+# Every push builds Windows, macOS and Linux with the upstream build workflows
+# (devel mode: unsigned, runs as "Audacity4Development" with its own settings)
+# and puts the packages in a draft pre-release. Publishing the draft is a
+# person's decision; this workflow never publishes.
+
+name: 'Accessibility tester build'
+
+on:
+  push:
+    branches:
+    - a11y-kitchen-sink
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  windows:
+    uses: ./.github/workflows/au4_build_windows.yml
+    with:
+      build_mode: devel
+
+  macos:
+    uses: ./.github/workflows/au4_build_macos.yml
+    with:
+      build_mode: devel
+
+  linux:
+    uses: ./.github/workflows/au4_build_linux.yml
+    with:
+      build_mode: devel
+
+  draft_release:
+    needs: [windows, macos, linux]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+    - name: Get the tester notes
+      uses: actions/checkout@v7
+      with:
+        sparse-checkout: .github/a11y-tester-notes.md
+        sparse-checkout-cone-mode: false
+
+    - name: Download packages
+      uses: actions/download-artifact@v8
+      with:
+        pattern: AU4_*
+        path: downloads
+
+    - name: Pick and rename packages
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir release
+        # One package per platform and processor: Windows 7z, macOS universal dmg, Linux AppImage.
+        find downloads -type f \( -name '*.7z' -o -name '*-universal.dmg' -o -name '*.AppImage' \) -print0 |
+          while IFS= read -r -d '' f; do
+            name=$(basename "$f")
+            cp "$f" "release/${name/#audacity-/audacity-a11y-test-}"
+          done
+        ls -l release
+        if [ -z "$(ls release)" ]; then
+          echo "::error::No packages built"
+          exit 1
+        fi
+
+    - name: Replace the previous draft
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        WIN: ${{ needs.windows.result }}
+        MAC: ${{ needs.macos.result }}
+        LINUX: ${{ needs.linux.result }}
+      run: |
+        set -euo pipefail
+        short=${GITHUB_SHA::9}
+        # Only drafts made by this workflow; published releases are never touched.
+        gh release list --json tagName,isDraft --jq '.[] | select(.isDraft and (.tagName | startswith("a11y-test-"))) | .tagName' |
+          while read -r tag; do gh release delete "$tag" --yes; done
+
+        notes=$(mktemp)
+        cp .github/a11y-tester-notes.md "$notes"
+        {
+          echo
+          echo "---"
+          echo
+          echo "Built from \`a11y-kitchen-sink\` at ${GITHUB_SHA}. Windows: ${WIN}, macOS: ${MAC}, Linux: ${LINUX}."
+        } >> "$notes"
+
+        gh release create "a11y-test-${short}" release/* \
+          --draft --prerelease \
+          --target "${GITHUB_SHA}" \
+          --title "Audacity 4 accessibility test build, $(date -u +%Y-%m-%d) (${short})" \
+          --notes-file "$notes"
