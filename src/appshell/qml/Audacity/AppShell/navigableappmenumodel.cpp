@@ -21,8 +21,6 @@
  */
 #include "navigableappmenumodel.h"
 
-#include "framework/ui/navigationcommands.h"
-
 #include <QApplication>
 #include <QWindow>
 #include <QKeyEvent>
@@ -172,10 +170,10 @@ void NavigableAppMenuModel::setOpenedMenuId(QString openedMenuId)
         restoreMUNavigationSystemState();
     }
 
-    //! NOTE: after opening the menu, position on the first control
-    if (navigationStarted && menuOpened) {
-        commandDispatcher()->dispatch(muse::ui::FIRST_CONTROL_COMMAND);
-    }
+    //! NOTE: the opened menu puts navigation on its first (or selected) item itself
+    //! (StyledMenu::requestFocus). Don't dispatch a first-control command here:
+    //! it runs before the menu has taken navigation, so it lands on the first
+    //! control of the window behind it, which the screen reader then reads.
 
     emit openedMenuIdChanged(m_openedMenuId);
 }
