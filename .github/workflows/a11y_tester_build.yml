@@ -1,8 +1,13 @@
 # Accessibility test builds, for the a11y-kitchen-sink branch only.
-# Every push builds Windows, macOS and Linux with the upstream build workflows
+# Every push builds Windows x86_64 with the upstream build workflow
 # (devel mode: unsigned, runs as "Audacity4Development" with its own settings)
 # and puts the packages in a draft pre-release. Publishing the draft is a
 # person's decision; this workflow never publishes.
+#
+# On hold: macOS and Linux (their jobs have `if: false`) and Windows on ARM
+# (`x86_64_only: true`). To bring one back, delete that line and restore its
+# install line in .github/a11y-tester-notes.md (removed in the commit that
+# added this note).
 
 name: 'Accessibility tester build'
 
@@ -20,13 +25,16 @@ jobs:
     uses: ./.github/workflows/au4_build_windows.yml
     with:
       build_mode: devel
+      x86_64_only: true
 
   macos:
+    if: false
     uses: ./.github/workflows/au4_build_macos.yml
     with:
       build_mode: devel
 
   linux:
+    if: false
     uses: ./.github/workflows/au4_build_linux.yml
     with:
       build_mode: devel

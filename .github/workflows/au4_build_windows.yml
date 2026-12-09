@@ -46,6 +46,11 @@ on:
         type: string
         required: false
         default: ''
+      x86_64_only:
+        description: 'Build only x86_64, skipping aarch64'
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: au4_build_windows-${{ github.ref }}-${{ github.event.issue.number }}
@@ -59,9 +64,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { runner: windows-2022,   arch: x86_64,  qt_host: windows,       qt_arch: win64_msvc2022_64 }
-          - { runner: windows-11-arm, arch: aarch64, qt_host: windows_arm64, qt_arch: win64_msvc2022_arm64 }
+        # Both x86_64 and aarch64, or only x86_64 when a caller sets x86_64_only.
+        include: ${{ fromJSON(inputs.x86_64_only && '[{"runner":"windows-2022","arch":"x86_64","qt_host":"windows","qt_arch":"win64_msvc2022_64"}]' || '[{"runner":"windows-2022","arch":"x86_64","qt_host":"windows","qt_arch":"win64_msvc2022_64"},{"runner":"windows-11-arm","arch":"aarch64","qt_host":"windows_arm64","qt_arch":"win64_msvc2022_arm64"}]') }}
     runs-on: ${{ matrix.runner }}
     steps:
     - name: Clone repository
@@ -304,9 +308,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { runner: windows-2022,   arch: x86_64,  qt_host: windows,       qt_arch: win64_msvc2022_64 }
-          - { runner: windows-11-arm, arch: aarch64, qt_host: windows_arm64, qt_arch: win64_msvc2022_arm64 }
+        # Both x86_64 and aarch64, or only x86_64 when a caller sets x86_64_only.
+        include: ${{ fromJSON(inputs.x86_64_only && '[{"runner":"windows-2022","arch":"x86_64","qt_host":"windows","qt_arch":"win64_msvc2022_64"}]' || '[{"runner":"windows-2022","arch":"x86_64","qt_host":"windows","qt_arch":"win64_msvc2022_64"},{"runner":"windows-11-arm","arch":"aarch64","qt_host":"windows_arm64","qt_arch":"win64_msvc2022_arm64"}]') }}
     runs-on: ${{ matrix.runner }}
     steps:
     - name: Setup x64 Python (WoA)

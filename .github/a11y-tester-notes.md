@@ -2,11 +2,9 @@ This is a test build of Audacity 4 with accessibility fixes that are not in Auda
 
 ## Installing
 
-This build keeps its own settings. It does not change an Audacity you already have installed. Its window is called "Audacity4Development".
+This build is for Windows only, on Intel and AMD processors. It keeps its own settings. It does not change an Audacity you already have installed. Its window is called "Audacity4Development".
 
-- **Windows:** download the file ending in `x86_64.7z` (or `arm64.7z` on an ARM computer). Extract it; Windows 11 opens 7z files in File Explorer, older Windows needs 7-Zip. Run `bin\Audacity4.exe` from the extracted folder. Windows may say it protected your PC: choose "More info", then "Run anyway".
-- **macOS:** download the file ending in `universal.dmg`. Open it and copy Audacity to a folder other than Applications, for example Downloads, so it doesn't replace an Audacity you have. The first time, macOS refuses to open it: go to System Settings, Privacy & Security, and choose "Open Anyway".
-- **Linux:** download the file ending in `x86_64.AppImage` (or `aarch64.AppImage`). Make it executable and run it.
+Download the file ending in `x86_64.7z`. Extract it; Windows 11 opens 7z files in File Explorer, older Windows needs 7-Zip. Run `bin\Audacity4.exe` from the extracted folder. Windows may say it protected your PC: choose "More info", then "Run anyway".
 
 ## What's changed
 
