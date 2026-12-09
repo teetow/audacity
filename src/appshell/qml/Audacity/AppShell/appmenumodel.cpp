@@ -667,13 +667,13 @@ muse::uicomponents::MenuItem* AppMenuModel::makeMenuEffect(const muse::String& t
         if (!item) {
             continue;
         }
-        const QChar key = mnemonic(item->action().title.qTranslatedWithMnemonicAmpersand());
+        const QChar key = mnemonic(item->titleWithMnemonicAmpersand());
         if (!key.isNull()) {
             used.insert(key);
         }
     }
     for (MenuItem* item : items) {
-        if (!item || !mnemonic(item->action().title.qTranslatedWithMnemonicAmpersand()).isNull()) {
+        if (!item || !mnemonic(item->titleWithMnemonicAmpersand()).isNull()) {
             continue;
         }
         const QString label = item->translatedTitle();

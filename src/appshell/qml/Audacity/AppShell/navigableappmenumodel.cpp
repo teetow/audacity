@@ -429,11 +429,11 @@ bool NavigableAppMenuModel::hasItem(const QSet<int>& activatePossibleKeys)
 
 bool NavigableAppMenuModel::menuItemMatchesSymbol(MenuItem* item, const QString& symbol) const
 {
-    if (!item || !item->state().enabled || symbol.size() != 1) {
+    if (!item || !item->enabled() || symbol.size() != 1) {
         return false;
     }
 
-    const QString title = item->action().title.qTranslatedWithMnemonicAmpersand();
+    const QString title = item->titleWithMnemonicAmpersand();
     for (int i = 0; i + 1 < title.size(); ++i) {
         if (title.at(i) != '&') {
             continue;
