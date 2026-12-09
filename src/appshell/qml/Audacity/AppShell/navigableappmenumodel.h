@@ -50,6 +50,8 @@ public:
     Q_INVOKABLE void load() override;
     Q_INVOKABLE void handleMenuItem(const QString& itemId) override;
     Q_INVOKABLE void openMenu(const QString& menuId, bool byHover);
+    Q_INVOKABLE void openPrevMenu(const QString& fromMenuId);
+    Q_INVOKABLE void openNextMenu(const QString& fromMenuId);
 
     bool isNavigationStarted() const;
     bool isMenuOpened() const;
