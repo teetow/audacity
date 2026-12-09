@@ -25,6 +25,7 @@
 #include <optional>
 
 #include <QObject>
+#include <QJSValue>
 #include <QtQml/qqmlregistration.h>
 
 #include "appmenumodel.h"
@@ -43,6 +44,7 @@ class NavigableAppMenuModel : public AppMenuModel
     Q_PROPERTY(QRect openedMenuAreaRect READ openedMenuAreaRect WRITE setOpenedMenuAreaRect NOTIFY openedMenuAreaRectChanged)
 
     Q_PROPERTY(QWindow * appWindow READ appWindow WRITE setAppWindow)
+    Q_PROPERTY(QJSValue openedMenuSymbolMatcher READ openedMenuSymbolMatcher WRITE setOpenedMenuSymbolMatcher)
 
 public:
     explicit NavigableAppMenuModel(QObject* parent = nullptr);
@@ -52,9 +54,13 @@ public:
     Q_INVOKABLE void openMenu(const QString& menuId, bool byHover);
     Q_INVOKABLE void openPrevMenu(const QString& fromMenuId);
     Q_INVOKABLE void openNextMenu(const QString& fromMenuId);
+    Q_INVOKABLE bool menuItemMatchesSymbol(muse::uicomponents::MenuItem* item, const QString& symbol) const;
 
     bool isNavigationStarted() const;
     bool isMenuOpened() const;
+
+    QJSValue openedMenuSymbolMatcher() const { return m_openedMenuSymbolMatcher; }
+    void setOpenedMenuSymbolMatcher(const QJSValue& matcher) { m_openedMenuSymbolMatcher = matcher; }
 
     QRect appMenuAreaRect() const;
     QRect openedMenuAreaRect() const;
@@ -71,6 +77,7 @@ public slots:
 signals:
     void openMenuRequested(const QString& menuId, bool byHover);
     void closeOpenedMenuRequested();
+    void navigateWithSymbolRequested(const QString& symbol);
     void highlightedMenuIdChanged(QString highlightedMenuId);
     void openedMenuIdChanged(QString openedMenuId);
     void appMenuAreaRectChanged(QRect appMenuAreaRect);
@@ -83,10 +90,8 @@ private:
 
     bool isNavigateKey(int key) const;
     void navigate(const QSet<int>& activatePossibleKeys);
-    void navigateToSubItem(const QString& menuId, const QSet<int>& activatePossibleKeys);
 
     bool hasItem(const QSet<int>& activatePossibleKeys);
-    bool hasSubItem(const QString& menuId, const QSet<int>& activatePossibleKeys);
     void navigate(int scanCode);
 
     void resetNavigation();
@@ -117,6 +122,7 @@ private:
     bool m_moveFocusToAppMenuOnAltRelease = true;
 
     QWindow* m_appWindow = nullptr;
+    QJSValue m_openedMenuSymbolMatcher;
     QRect m_appMenuAreaRect;
     QRect m_openedMenuAreaRect;
 };
