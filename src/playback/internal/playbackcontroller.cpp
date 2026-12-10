@@ -753,6 +753,14 @@ muse::Ret PlaybackController::toggleMuteFocusedTrack()
 {
     const trackedit::TrackId trackId = trackNavigationController()->focusedTrack();
     trackPlaybackControl()->setMuted(trackId, !trackPlaybackControl()->muted(trackId));
+
+    //! The shortcut works on the focused track, not on its Mute check box, so nothing else
+    //! says whether the track is now muted.
+    if (accessibilityController()) {
+        accessibilityController()->announce(trackPlaybackControl()->muted(trackId)
+                                            ? muse::qtrc("playback", "Mute, on")
+                                            : muse::qtrc("playback", "Mute, off"));
+    }
     return make_ok();
 }
 
@@ -760,6 +768,13 @@ muse::Ret PlaybackController::toggleSoloFocusedTrack()
 {
     const trackedit::TrackId trackId = trackNavigationController()->focusedTrack();
     trackPlaybackControl()->setSolo(trackId, !trackPlaybackControl()->solo(trackId));
+
+    //! As for mute: nothing else says whether the track is now soloed.
+    if (accessibilityController()) {
+        accessibilityController()->announce(trackPlaybackControl()->solo(trackId)
+                                            ? muse::qtrc("playback", "Solo, on")
+                                            : muse::qtrc("playback", "Solo, off"));
+    }
     return make_ok();
 }
 
