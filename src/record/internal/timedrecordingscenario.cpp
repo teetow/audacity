@@ -6,6 +6,7 @@
 #include <QVariantMap>
 
 #include "framework/global/async/async.h"
+#include "framework/global/async/unblock.h"
 #include "framework/global/translation.h"
 #include "framework/ui/view/iconcodes.h"
 
@@ -310,7 +311,9 @@ void TimedRecordingScenario::finish(Outcome outcome)
 
 void TimedRecordingScenario::scheduleCompletionActions()
 {
-    async::Async::call(this, [this, project = m_project, actions = m_completionActions]() {
+    //! Not through the async queue: the completion actions can open blocking dialogs (save,
+    //! export errors), and one opened from inside the queue holds every key command until it closes.
+    async::Unblock::call(this, [this, project = m_project, actions = m_completionActions]() {
         runCompletionActions(project.lock(), actions);
     });
 }
