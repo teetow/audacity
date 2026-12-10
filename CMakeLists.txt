@@ -116,6 +116,9 @@ option(AU_LOAD_TIMETRACK "Load time track from Audacity 3 projects" OFF)
 option(AU_USE_PORTMIXER "Use PortMixer for audio device management" ON)
 
 set(MUSE_MODULE_ACCESSIBILITY ON)
+# Don't read a command's name after every key press ("Cancel", "Stop", "Seek"); 3.7.9 didn't.
+# Commands that need to be heard announce their result themselves.
+set(MUSE_MODULE_ACCESSIBILITY_ANNOUNCE_COMMAND_TITLES OFF)
 set(MUSE_MODULE_ACTIONS ON)
 set(MUSE_MODULE_AUDIO OFF)
 set(MUSE_MODULE_AUDIOPLUGINS ON)
