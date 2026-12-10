@@ -44,6 +44,7 @@ BuiltinEffectBase {
 
             IncrementalPropertyControl {
                 id: stretchFactorControl
+                navigation.accessible.name: paulstretch.stretchFactorLabel
 
                 Layout.fillWidth: true
 
@@ -75,6 +76,7 @@ BuiltinEffectBase {
 
             IncrementalPropertyControl {
                 id: timeResolutionControl
+                navigation.accessible.name: paulstretch.timeResolutionLabel
 
                 Layout.fillWidth: true
 

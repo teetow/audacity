@@ -105,6 +105,7 @@ BuiltinEffectBase {
 
                         IncrementalPropertyControl {
                             id: thresholdControl
+                            navigation.accessible.name: truncateSilence.thresholdLabel()
 
                             width: parent.width
 
@@ -137,6 +138,7 @@ BuiltinEffectBase {
 
                         IncrementalPropertyControl {
                             id: minimumControl
+                            navigation.accessible.name: truncateSilence.minimumLabel()
 
                             width: parent.width
 
@@ -192,6 +194,7 @@ BuiltinEffectBase {
                     spacing: prv.spaceXL
 
                     RadioButtonGroup {
+                        accessible.name: truncateSilence.actionLabel()
 
                         width: parent.width
 
@@ -227,6 +230,7 @@ BuiltinEffectBase {
 
                         IncrementalPropertyControl {
                             id: actionValueControl
+                            navigation.accessible.name: truncateSilence.currentActionConfig.fieldLabel || ""
 
                             width: prv.fieldWidth
 

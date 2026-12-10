@@ -47,6 +47,7 @@ RoundedRectangle {
             navPanel: root.navPanel
             navigationPrefix: root.navigationPrefix
             valueFieldWidth: root.valueFieldWidth
+            accessibleTitle: root.tempoParam?.title ?? ""
 
             tempo: root.tempoParam
         }
@@ -61,6 +62,7 @@ RoundedRectangle {
             navPanel: root.navPanel
             navigationPrefix: root.navigationPrefix
             valueFieldWidth: root.valueFieldWidth
+            accessibleTitle: root.pitchSemitonesParam?.title ?? ""
 
             viewModel: root.viewModel
             pitchSemitones: root.pitchSemitonesParam
