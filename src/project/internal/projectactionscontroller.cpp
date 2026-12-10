@@ -6,6 +6,7 @@
 #include <variant>
 
 #include "framework/global/async/async.h"
+#include "framework/global/async/unblock.h"
 #include "framework/global/defer.h"
 #include "framework/global/translation.h"
 #include "framework/global/io/path.h"
@@ -632,7 +633,9 @@ muse::Ret ProjectActionsController::saveProjectToCloud(const CloudProjectInfo& c
 
     progress->finished().onReceive(this, [this, projectFilePath, onSuccess](const ProgressResult& result) {
         if (!result.ret.success()) {
-            handleCloudSaveError(result.ret);
+            //! Not from inside this receiver: it runs in the async queue, and a blocking dialog
+            //! opened there holds every key command until the dialog closes.
+            async::Unblock::call(this, [this, ret = result.ret]() { handleCloudSaveError(ret); });
             return;
         }
 
@@ -1080,7 +1083,11 @@ Ret ProjectActionsController::openCloudProject(const io::path_t& localPath, cons
 
     progress->finished().onReceive(this, [this, localPath, cloudProjectIdStr](const ProgressResult& result) {
         if (!result.ret) {
-            handleCloudOpenError(result.ret, localPath, cloudProjectIdStr);
+            //! Not from inside this receiver: it runs in the async queue, and a blocking dialog
+            //! opened there holds every key command until the dialog closes.
+            async::Unblock::call(this, [this, ret = result.ret, localPath, cloudProjectIdStr]() {
+                handleCloudOpenError(ret, localPath, cloudProjectIdStr);
+            });
             return;
         }
 
@@ -1113,7 +1120,9 @@ void ProjectActionsController::resumeCloudSyncOfCurrentProject()
 
     syncProgress->finished().onReceive(this, [this](const ProgressResult& result) {
         if (!result.ret.success()) {
-            handleCloudSaveError(result.ret);
+            //! Not from inside this receiver: it runs in the async queue, and a blocking dialog
+            //! opened there holds every key command until the dialog closes.
+            async::Unblock::call(this, [this, ret = result.ret]() { handleCloudSaveError(ret); });
             return;
         }
 
@@ -1390,7 +1399,9 @@ muse::Ret ProjectActionsController::shareAudio()
                 }
             });
         } else {
-            handleCloudSaveError(result.ret);
+            //! Not from inside this receiver: it runs in the async queue, and a blocking dialog
+            //! opened there holds every key command until the dialog closes.
+            async::Unblock::call(this, [this, ret = result.ret]() { handleCloudSaveError(ret); });
         }
     });
 
@@ -1428,7 +1439,9 @@ muse::Ret ProjectActionsController::openCloudAudioFile(const Params& params)
 
     progress->finished().onReceive(this, [this](const ProgressResult& result) {
         if (!result.ret) {
-            handleCloudAudioOpenError(result.ret);
+            //! Not from inside this receiver: it runs in the async queue, and a blocking dialog
+            //! opened there holds every key command until the dialog closes.
+            async::Unblock::call(this, [this, ret = result.ret]() { handleCloudAudioOpenError(ret); });
             return;
         }
 
@@ -1582,7 +1595,9 @@ void ProjectActionsController::downloadCloudProject(const std::string& projectId
     }
 
     progress->finished().onReceive(this, [this, localPath, onSuccess](const ProgressResult& result) {
-        async::Async::call(this, [this, localPath, onSuccess, result]() {
+        //! Not from inside this receiver: it runs in the async queue, and a blocking dialog
+        //! opened there holds every key command until the dialog closes.
+        async::Unblock::call(this, [this, localPath, onSuccess, result]() {
             if (!result.ret) {
                 if (result.ret.code() != static_cast<int>(Ret::Code::Cancel)
                     && result.ret.code() != static_cast<int>(au::au3cloud::Err::OpenProjectCancelled)) {
