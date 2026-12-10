@@ -81,6 +81,44 @@ RowLayout {
         id: prv
 
         property bool isFieldsNavigationEnabled: false
+
+        //! What a screen reader says for one digit while editing: the digit and the unit it
+        //! counts, "3, minutes". The unit is the first run of letters after the digit in the
+        //! displayed value ("00 h 05 m 30.000 s", "1,234,567 samples").
+        function digitAccessibleName(index) {
+            const text = root.model ? root.model.valueString : ""
+            const digit = text.charAt(index)
+
+            let start = index + 1
+            while (start < text.length && !isLetter(text.charAt(start))) {
+                start++
+            }
+            let end = start
+            while (end < text.length && isLetter(text.charAt(end))) {
+                end++
+            }
+
+            const unit = text.substring(start, end)
+            return unit ? digit + ", " + unitName(unit) : digit
+        }
+
+        function isLetter(ch) {
+            return ch.toLowerCase() !== ch.toUpperCase()
+        }
+
+        function unitName(unit) {
+            switch (unit) {
+            case "d":
+                return qsTrc("uicomponents", "days")
+            case "h":
+                return qsTrc("uicomponents", "hours")
+            case "m":
+                return qsTrc("uicomponents", "minutes")
+            case "s":
+                return qsTrc("uicomponents", "seconds")
+            }
+            return unit
+        }
     }
 
     RoundedRectangle {
@@ -133,6 +171,11 @@ RowLayout {
                         navigation.enabled: prv.isFieldsNavigationEnabled
                         navigation.row: root.navigation.row
                         navigation.column: root.navigation.column + 1 + model.index
+
+                        //! Named only while editing: during playback the value changes every
+                        //! frame, and the names would flood the screen reader with changes.
+                        navigation.accessible.name: prv.isFieldsNavigationEnabled ? prv.digitAccessibleName(model.index) : ""
+                        navigation.accessible.role: MUAccessible.SilentRole
 
                         navigation.onNavigationEvent: function (event) {
                             if (event.type === NavigationEvent.Escape) {
