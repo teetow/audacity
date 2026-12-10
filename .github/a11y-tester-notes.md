@@ -33,17 +33,22 @@ In this build but not yet heard by us, please try:
 - The plugin dialog on first launch answers the keyboard.
 - Knobs and sliders say their name and value once, not the value twice.
 - With a mouse, menus have one highlight, and moving toward a submenu doesn't close it.
+- In effect dialogs, Tab to Apply says "Apply, button", not "Audacity4Development, window".
+- Keys no longer say their command's name: Escape doesn't say "Cancel", Space doesn't say "Stop / Seek".
+- In a time field you are editing, each digit says its value and unit, for example "3, minutes", not "list item".
+- Error messages (disk full, a failed save to audio.com) answer the keyboard, like the first-launch plugin dialog now does.
+- The "Getting started" screens on first launch: Space on Next, and Up and Down between the choices.
+- On a track, Left and Right move the playback cursor, and Shift with Left or Right extends the selection.
+- The playback position: Tab to the Playback toolbar, then Right until "Playback position".
 
 ## Known problems, not fixed here
 
 - Dialogs are read twice when they open.
-- In effect dialogs, reaching Apply says "Audacity4Development, window".
+- Opening a submenu can read the item you left again.
 - Menu items say "checked" or "unchecked" as part of their name, and submenus say "Menu".
-- Left and Right in the track area move between controls, not along the track.
-- In time fields, each digit says only "list item".
-- The playback position can't be reached with Tab.
-- Some keys say their command's name, for example Escape says "Cancel" and Space says "Stop / Seek".
-- Other dialogs may still ignore the keyboard while they're open, like the first-launch dialog did.
+- Exploring the window with NVDA object navigation or the JAWS cursor finds only a few controls; most of the window isn't there.
+- On a track's header controls, Left and Right move between the controls, not along the track.
+- Turning looping, mute or solo on or off by keyboard says nothing yet.
 
 We checked this with NVDA on Windows only. JAWS, Narrator, VoiceOver and Orca haven't been tried; some fixes (the messages) are for Windows only.
 
