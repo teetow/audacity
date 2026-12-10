@@ -181,7 +181,6 @@ RowLayout {
                         //! Named only while editing: during playback the value changes every
                         //! frame, and the names would flood the screen reader with changes.
                         navigation.accessible.name: prv.isFieldsNavigationEnabled ? prv.digitAccessibleName(model.index) : ""
-                        navigation.accessible.role: MUAccessible.SilentRole
 
                         navigation.onNavigationEvent: function (event) {
                             if (event.type === NavigationEvent.Escape) {
