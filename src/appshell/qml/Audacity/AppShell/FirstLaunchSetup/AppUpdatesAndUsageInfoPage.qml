@@ -78,8 +78,10 @@ Page {
         visualItem: root
         role: MUAccessible.Button
 
-        //: %1 is the page title, %2 is the active button title (e.g. "Next" or "Done")
-        name: qsTrc("appshell/gettingstarted", "UpdatesUsage. %1").arg(root.activeButtonTitle)
+        //: The page has no title of its own, so it's named after its three sections.
+        //: %1, %2, %3 are the section titles ("App updates", "Crash reports", "Usage info"),
+        //: %4 is the active button title (e.g. "Accept & continue")
+        name: qsTrc("appshell/gettingstarted", "%1, %2, %3. %4").arg(prv.updatesTitleText).arg(prv.crashReportsTitleText).arg(prv.usageInfoTitleText).arg(root.activeButtonTitle)
 
         function readInfo() {
             accessibleInfo.ignored = false
