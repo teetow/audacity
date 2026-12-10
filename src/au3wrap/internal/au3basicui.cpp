@@ -55,7 +55,11 @@ std::shared_ptr<muse::IInteractive> Au3BasicUI::interactiveForContext(const muse
 
 void Au3BasicUI::DoCallAfter(const BasicUI::Action& action)
 {
-    muse::async::Async::call(this, action, muse::runtime::mainThreadId());
+    //! Through Qt's event queue, like wxWidgets' CallAfter, not Muse's async queue. Actions
+    //! here can open blocking message boxes (disk full, I/O errors while recording), and a
+    //! blocking dialog opened from inside Muse's queue holds it, and with it every key
+    //! command, until the dialog closes. Safe from any thread: the action runs on qApp's.
+    QMetaObject::invokeMethod(qApp, action, Qt::QueuedConnection);
 }
 
 void Au3BasicUI::DoYield()
