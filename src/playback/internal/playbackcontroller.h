@@ -4,6 +4,7 @@
 #pragma once
 
 #include "framework/global/async/asyncable.h"
+#include "framework/accessibility/iaccessibilitycontroller.h"
 #include "framework/global/modularity/ioc.h"
 #include "framework/rcommand/commandable.h"
 #include "framework/rcommand/icommanddispatcher.h"
@@ -45,6 +46,7 @@ public:
     muse::ContextInject<trackedit::ISelectionController> selectionController{ this };
     muse::ContextInject<trackedit::ITrackNavigationController> trackNavigationController{ this };
     muse::ContextInject<ITrackPlaybackControl> trackPlaybackControl{ this };
+    muse::ContextInject<muse::accessibility::IAccessibilityController> accessibilityController{ this };
 
 public:
     PlaybackController(const muse::modularity::ContextPtr& ctx)
