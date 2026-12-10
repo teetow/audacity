@@ -25,21 +25,20 @@ Checked with NVDA on Windows:
 - Effect settings say their name, for example "Semitones, spin button, 24".
 - The selection toolbar pauses between the label and the time: "Selection start, 00 h 00 m 00.00 s".
 - The track name is a button: "Track name: My track, Press Enter to rename".
+- Pressing and releasing Alt on its own goes to the menu bar.
+- Knobs and sliders say their name and value once, not the value twice.
+- The plugin dialog on first launch answers the keyboard and reads its buttons.
+- The "Getting started" screens: Space on Next turns the page, Up and Down move between the choices, and the last page reads its sections instead of "UpdatesUsage".
+- In effect dialogs, Tab to Apply says "Apply, button", not "Audacity4Development, window".
+- Keys no longer say their command's name: R, Space and Escape say nothing, where they said "Record", "Stop / Seek" and "Cancel".
+- In a time field you are editing, each digit says its value and unit, for example "0, hours", and Home and End go to the first and last digit.
+- In the playback position dialog (the [ and ] keys), Enter edits the time digit by digit.
+- On a track, Left and Right move the playback cursor, and Shift with Left or Right extends the selection. They say nothing; the selection toolbar shows where the cursor is.
 
 In this build but not yet heard by us, please try:
 
-- Pressing and releasing Alt on its own goes to the menu bar.
-- In a time field you are editing, Home and End go to the first and last digit.
-- The plugin dialog on first launch answers the keyboard.
-- Knobs and sliders say their name and value once, not the value twice.
 - With a mouse, menus have one highlight, and moving toward a submenu doesn't close it.
-- In effect dialogs, Tab to Apply says "Apply, button", not "Audacity4Development, window".
-- Keys no longer say their command's name: Escape doesn't say "Cancel", Space doesn't say "Stop / Seek".
-- In a time field you are editing, each digit says its value and unit, for example "3, minutes", not "list item".
 - Error messages (disk full, a failed save to audio.com) answer the keyboard, like the first-launch plugin dialog now does.
-- The "Getting started" screens on first launch: Space on Next, and Up and Down between the choices.
-- On a track, Left and Right move the playback cursor, and Shift with Left or Right extends the selection.
-- The playback position: Tab to the Playback toolbar, then Right until "Playback position".
 
 ## Known problems, not fixed here
 
