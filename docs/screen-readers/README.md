@@ -4,6 +4,16 @@
 
 [Windows build progress](https://github.com/teetow/audacity/actions/runs/49270092073) · [Baseline build](https://github.com/teetow/audacity/actions/runs/49270310750) · [All accessibility reports](https://github.com/teetow/audacity/issues/44)
 
+## Freeze decision
+
+**Take responsibility for all three tasks in one Audacity release change.** Ask the team to accept a short-lived patch against the pinned framework so the fixes can ship on Audacity’s schedule.
+
+1. **Protect entry and exit together.** Take A1, M1 and M2. A user must be able to answer the plugin prompt and identify every choice before activating it in the save prompt.
+2. **Take the two Pan fixes together.** M9 removes the competing command title. Muse 269 provides the missing number. If either fails verification, defer the pair and retest the dialogs on the smaller build.
+3. **Own the maintenance.** Keep the official submodule URL and revision. Apply the framework patch to a copy in the build directory, fail the build if it no longer applies, and run the keyboard checks on a clean build. Recheck at every dependency update and remove the patch once the pinned framework supplies the fixes.
+
+**Evidence and limits.** This fork tests the five changes by pinning a Muse fork. Audacity’s [submodule check](../../.github/workflows/au4_check_submodules.yml) requires the official URL and an upstream commit. A local staging check reproduced all five modified framework files byte for byte from the official pin plus one patch. The proposed release packaging still needs a clean build and tests of its own.
+
 ## A one-minute demo
 
 Open **NVDA → Tools → Speech viewer** so everyone can follow the words. Import a disposable WAV file. With the track focused, press Tab to the track name, then Right twice to Pan. Press Up twice. Ask the room where Pan landed.
